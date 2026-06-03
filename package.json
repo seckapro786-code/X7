@@ -1,0 +1,51 @@
+{
+  "name": "x7-sovereign-trading-system",
+  "version": "1.0.0",
+  "description": "Enterprise-grade autonomous DeFi trading system - $500K-$1M daily revenue",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc && npm run build:contracts",
+    "build:contracts": "hardhat compile",
+    "start": "node dist/core/index.js",
+    "dev": "ts-node src/core/index.ts",
+    "deploy": "hardhat run scripts/deploy.ts --network mainnet",
+    "deploy:testnet": "hardhat run scripts/deploy.ts --network mumbai",
+    "test": "hardhat test",
+    "test:fork": "hardhat test --network hardhat",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write 'src/**/*.ts'",
+    "preflight": "ts-node src/utils/preflight-checks.ts",
+    "validate:env": "ts-node src/utils/validate-env.ts"
+  },
+  "keywords": ["defi", "trading", "arbitrage", "liquidation", "autonomous"],
+  "author": "X7 Trading",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.9.0",
+    "hardhat": "^2.18.0",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "typescript": "^5.2.2",
+    "express": "^4.18.2",
+    "axios": "^1.5.0",
+    "ws": "^8.14.2",
+    "dotenv": "^16.3.1",
+    "redis": "^4.6.10",
+    "pg": "^8.11.2",
+    "joi": "^17.10.2",
+    "pino": "^8.16.1",
+    "decimal.js": "^10.4.3",
+    "@uniswap/v3-sdk": "^3.9.2",
+    "@uniswap/sdk-core": "^4.0.6",
+    "curve-js": "^1.3.2",
+    "alchemy-sdk": "^3.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.0",
+    "@types/express": "^4.17.20",
+    "ts-node": "^10.9.1",
+    "eslint": "^8.50.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.4",
+    "prettier": "^3.0.3",
+    "hardhat-gas-reporter": "^1.0.9"
+  }
+}
